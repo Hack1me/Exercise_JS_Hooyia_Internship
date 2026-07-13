@@ -20,14 +20,42 @@
             padding: 10px;
             width: 80%;
         }
-        
+        .item{
+            background-color:rgb(2, 11, 85);
+            border: none;
+            border-radius: 3px;
+            padding: 5px;
+            color: #e0e6e9;
+            font-weight: bold;
+            &:hover{
+                background-color: #333269;
+            }
+        }
     </style>
 </head>
 <body>
     <p id="first-p">Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis, ut quaerat qui quo tempora inventore quia voluptate, officia eveniet ratione ex hic? Tempora cupiditate voluptatem itaque totam maxime enim pariatur dolor. Delectus quis iste fugiat explicabo placeat. Aspernatur, distinctio suscipit autem expedita neque sequi delectus consectetur, ducimus veritatis illo officia cum facere doloribus porro non facilis eaque! Veniam placeat consequuntur molestiae hic, animi id. Necessitatibus fugit molestiae ratione eum optio nobis aspernatur consequuntur voluptatem cumque adipisci suscipit quis aut, sint soluta quaerat, unde dolorem tenetur! Veritatis maiores, deleniti ullam aut rem vel a dolor fugiat, facere vitae placeat expedita doloribus?</p>
-    <button class="item">Se connecter</button>
+    <button class="item" onclick="changer()">Se connecter</button>
+    <h1>Je Suis un titre H1</h1>
+    <button onclick="changerh1()">Changer texte</button>
+    <img id="img" src="../fowl.png" alt="fowl1" width="200px" height="150px">
+    <button onclick="changerimg()">Changer Image</button>
+    
     <script>
-
+        function changerimg(){
+            document.getElementById("img").src="../tomato1.png";
+        }
+        function changer(){
+            const para1=document.getElementById("first-p");
+            var btn1=document.querySelector(".item");
+            btn1.style.backgroundColor = "red";
+            para1.textContent="J'ai change le texte";
+        }
+        function changerh1(){
+            var tire1=document.querySelector("h1");
+            tire1.textContent="J'ai Change";
+        }
+        
     </script>
 </body>
 </html>

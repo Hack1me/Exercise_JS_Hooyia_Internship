@@ -20,7 +20,7 @@
             padding: 10px;
             width: 80%;
         }
-        .item{
+        button{
             background-color:rgb(2, 11, 85);
             border: none;
             border-radius: 3px;
@@ -40,8 +40,19 @@
     <button onclick="changerh1()">Changer texte</button>
     <img id="img" src="../fowl.png" alt="fowl1" width="200px" height="150px">
     <button onclick="changerimg()">Changer Image</button>
-    
+    <p>Je vais changer de fond si tu clique sur le button</p>
+    <button onclick="changerfond()">Changer le fond</button>
+    <p>Je serai en gras quand tu vas cliquer</p>
+    <button onclick="rendregras()">Mettre en Gras</button>
     <script>
+        function rendregras(){
+            var gras=document.querySelectorAll("p");
+            gras[2].style.fontWeight="bold";
+        }
+        function changerfond(){
+            var fond=document.querySelectorAll("p");
+            fond[1].style.backgroundColor="red";
+        }
         function changerimg(){
             document.getElementById("img").src="../tomato1.png";
         }

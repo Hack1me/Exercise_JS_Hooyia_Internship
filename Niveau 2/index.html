@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documen</title>
+    <link rel="stylesheet" href="">
+    <style>
+        body{
+            background-color: #e0e6e9;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        p{
+            background: #030244;
+            color: white;
+            border: 3px;
+            border-radius: 5px;
+            padding: 10px;
+            width: 80%;
+        }
+        button{
+            background-color:rgb(2, 11, 85);
+            border: none;
+            border-radius: 3px;
+            padding: 5px;
+            color: #e0e6e9;
+            font-weight: bold;
+            &:hover{
+                background-color: #333269;
+            }
+        }
+        .hidden{
+            display: none;
+        }
+        .active{
+            background-color: aliceblue;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <button id="alert">Alert</button>
+    <input type="text" id="input">
+    <div>
+        <ul id="list">
+        <li>A faire</li>
+        <li>En cours</li>
+        <li>Effectue</li>
+        </ul>
+        <input id="new-el"  type="text" placeholder="Entrez un nouvel element ..." onkeypress="if(event.key==='Enter') ajouterel()">
+        <button id="add">Ajouter</button>
+        <button id="rem">Supprimer</button>
+    </div>
+
+    <h2>Ma liste</h2>
+
+    <input type="text" id="monInput" placeholder="Entrez du texte...">
+    <button id="monBouton">Ajouter</button>
+
+    <ul id="maListe">
+        <li>Élément 1</li>
+        <li>Élément 2</li>
+    </ul>
+
+    <p id="compteur">2 éléments</p>
+    <button id="active" >Active Button</button>
+    <p id="drop" class="hidden">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam incidunt, vero nobis debitis ipsa nulla.</p>
+    <button id="hidn">Hide/Show</button>
+
+    <script>
+        const btnactive=document.getElementById("active");
+        btnactive.addEventListener("click", ()=>{
+            btnactive.classList.add("hidden");
+        })
+        const btn=document.getElementById("hidn");
+        const drop=document.getElementById("drop");
+
+        btn.addEventListener("click", ()=>{
+            drop.classList.toggle("hidden");
+        })
+    
+        var liste = document.getElementById("maListe");
+        var input = document.getElementById("monInput");
+        var bouton = document.getElementById("monBouton");
+        var compteur = document.getElementById("compteur");
+
+        
+        function ajouter() {
+            var texte = input.value.trim();
+            
+            if (texte === "") {
+                alert("Veuillez écrire quelque chose !");
+                return;
+            }
+
+            var li = document.createElement("li");
+            li.textContent = texte;
+            liste.appendChild(li);
+
+            input.value = "";
+            input.focus();
+
+            // Mettre à jour le compteur
+            var nombre = liste.children.length;
+            compteur.textContent = nombre + " éléments";
+        }
+
+        bouton.addEventListener("click", ajouter);
+        input.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                ajouter();
+            }
+        });
+
+        const input1=document.getElementById("input");
+        const btn1=document.getElementById("alert");
+        btn1.addEventListener("click",()=>{
+            alert("Je suis une alerte");
+        })
+        input1.addEventListener("input",()=>{
+            input1.style.backgroundColor="blue";
+            input1.style.color="white";
+            input1.style.fontWeight="bolder";
+        })
+
+    </script>
+</body>
+</html>

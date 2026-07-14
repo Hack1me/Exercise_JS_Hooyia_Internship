@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documen</title>
+    <link rel="stylesheet" href="">
+    <style>
+        /* body{
+            background-color: #e0e6e9;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        p{
+            background: #030244;
+            color: white;
+            border: 3px;
+            border-radius: 5px;
+            padding: 10px;
+            width: 80%;
+        }
+        button{
+            background-color:rgb(2, 11, 85);
+            border: none;
+            border-radius: 3px;
+            padding: 5px;
+            color: #e0e6e9;
+            font-weight: bold;
+            &:hover{
+                background-color: #333269;
+            }
+        }
+        .hidden{
+            display: none;
+        }
+        .active{
+            background-color: aliceblue;
+            color: black;
+        }
+     */
+        body { font-family: Arial; padding: 50px; }
+        .error { color: red; font-size: 14px; display: none; }
+        .success { color: green; font-size: 14px; display: none; }
+        input { padding: 10px; width: 300px; border: 2px solid #ddd; border-radius: 5px; }
+        input.error { border-color: red; }
+        input.success { border-color: green; }
+        button { padding: 10px 30px; margin-left: 10px; }
+    </style>
+    </head>
+<body>
+    <form id="emailForm">
+        <h2>Validation d'Email</h2>
+        <input type="email" id="email" placeholder="exemple@email.com" required>
+        <button type="submit">Envoyer</button>
+        <div class="error" id="errorMsg">❌ Email invalide</div>
+        <div class="success" id="successMsg">✅ Email valide</div>
+    </form>
+
+    <script>
+        const form = document.getElementById('emailForm');
+        const emailInput = document.getElementById('email');
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+
+        // Fonction de validation d'email
+        function isValidEmail(email) {
+            const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return regex.test(email);
+        }
+
+        // Validation en temps réel
+        // emailInput.addEventListener('input', function() {
+        //     const email = this.value.trim();
+            
+        //     if (email.length === 0) {
+        //         this.className = '';
+        //         errorMsg.style.display = 'none';
+        //         successMsg.style.display = 'none';
+        //         return;
+        //     }
+
+        //     if (isValidEmail(email)) {
+        //         this.className = 'success';
+        //         errorMsg.style.display = 'none';
+        //         successMsg.style.display = 'block';
+        //     } else {
+        //         this.className = 'error';
+        //         errorMsg.style.display = 'block';
+        //         successMsg.style.display = 'none';
+        //     }
+        // });
+
+        // Soumission du formulaire
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (isValidEmail(email)) {
+                alert(`✅ Email "${email}" envoyé avec succès !`);
+                this.reset();
+                emailInput.className = '';
+                errorMsg.style.display = 'none';
+                successMsg.style.display = 'none';
+            } else {
+                alert('❌ Veuillez entrer un email valide.');
+                emailInput.focus();
+            }
+        });
+    </script>
+</body>
+</html>

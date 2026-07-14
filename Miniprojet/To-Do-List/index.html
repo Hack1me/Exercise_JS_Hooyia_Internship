@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <style>
+        body{display: flex; justify-content: center; align-items: center; background-color: #94c0ce;}
+        .card{width: 70%; display: flex;flex-direction: column; justify-content: center; gap: 25px; background-color: beige; border-radius: 25px; padding: 20px;}
+        h1{display: flex; justify-content: center; font-size:50px; color: #05627e;}
+        input{border: none; border-radius: 5px; background: #b3aed1; color: rgb(3, 3, 3);}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>To Do List</h1>
+        <input type="text" id="rechercher" placeholder="Ajouter une tache"/>
+        <button id="confirm">ajouter</button>
+        <div id="mylist">
+            
+        </div>
+    </div>
+    <script>
+        const find=document.getElementById("rechercher");
+        let mylist=document.querySelectorAll("#mylist");
+        const child=document.createElement(li)
+    </script>
+</body>
+</html>

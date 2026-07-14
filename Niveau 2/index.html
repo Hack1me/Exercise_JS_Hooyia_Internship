@@ -45,22 +45,8 @@
 <body>
     <button id="alert">Alert</button>
     <input type="text" id="input">
-    <div>
-        <ul id="list">
-        <li>A faire</li>
-        <li>En cours</li>
-        <li>Effectue</li>
-        </ul>
-        <input id="new-el"  type="text" placeholder="Entrez un nouvel element ..." onkeypress="if(event.key==='Enter') ajouterel()">
-        <button id="add">Ajouter</button>
-        <button id="rem">Supprimer</button>
-    </div>
-
-    <h2>Ma liste</h2>
-
     <input type="text" id="monInput" placeholder="Entrez du texte...">
     <button id="monBouton">Ajouter</button>
-
     <ul id="maListe">
         <li>Élément 1</li>
         <li>Élément 2</li>
@@ -70,7 +56,6 @@
     <button id="active" >Active Button</button>
     <p id="drop" class="hidden">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam incidunt, vero nobis debitis ipsa nulla.</p>
     <button id="hidn">Hide/Show</button>
-
     <script>
         const btnactive=document.getElementById("active");
         btnactive.addEventListener("click", ()=>{
@@ -87,7 +72,14 @@
         var input = document.getElementById("monInput");
         var bouton = document.getElementById("monBouton");
         var compteur = document.getElementById("compteur");
+        // var element=document.querySelectorAll("#maListe li")
 
+        // Récupérer tous les li
+        document.querySelectorAll('li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.remove(); // Supprimer directement
+            });
+        });
         
         function ajouter() {
             var texte = input.value.trim();
